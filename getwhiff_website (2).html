@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>getwhiff | Discover Your Signature Scent</title>
+<meta name="description" content="Discover elegant fragrances at getwhiff. Explore signature scents for every moment.">
+<style>
+:root{--gold:#b68b45;--gold2:#d7bd86;--ink:#29251f;--muted:#77716a;--cream:#fbf9f5;--line:#eee7dc}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 7%;border-bottom:1px solid var(--line);position:sticky;top:0;background:#ffffffed;backdrop-filter:blur(10px);z-index:5}
+.logo{font-family:Georgia,serif;font-size:29px;letter-spacing:2px;font-weight:bold}.logo span{color:var(--gold)}
+nav{display:flex;gap:28px}nav a{font-size:13px;text-decoration:none;color:#514b43;letter-spacing:1px;text-transform:uppercase}
+.cart-btn{border:1px solid var(--gold2);background:white;padding:11px 16px;border-radius:30px;cursor:pointer;color:var(--ink)}
+.hero{background:linear-gradient(100deg,#fbf8f1 0%,#f6efe2 55%,#eee1ca 100%);min-height:490px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;padding:55px 9%;overflow:hidden}
+.eyebrow{color:var(--gold);letter-spacing:3px;text-transform:uppercase;font-size:11px;font-weight:bold}
+h1{font-family:Georgia,serif;font-weight:normal;font-size:clamp(42px,5.5vw,70px);line-height:1.06;margin:18px 0}
+.hero p{color:#71695e;line-height:1.8;max-width:440px;font-size:15px}
+.primary{display:inline-block;background:var(--ink);color:white;text-decoration:none;padding:15px 25px;margin-top:18px;letter-spacing:1px;font-size:12px;text-transform:uppercase;border:0;cursor:pointer}
+.hero-art{height:360px;display:flex;align-items:center;justify-content:center;position:relative}
+.glow{position:absolute;width:310px;height:310px;border-radius:50%;background:#e7d5b4;filter:blur(1px)}
+.bottle{position:relative;width:150px;height:220px;background:linear-gradient(100deg,#d7c09a,#fff6df 45%,#c5a36d);border:2px solid #c6a36c;border-radius:22px 22px 28px 28px;box-shadow:22px 25px 35px #806a4530;display:flex;align-items:center;justify-content:center;z-index:1}
+.bottle:before{content:"";position:absolute;top:-40px;width:58px;height:42px;background:linear-gradient(90deg,#a77b3c,#ead7ad,#a77b3c);border-radius:5px 5px 2px 2px}
+.bottle:after{content:"";position:absolute;top:-52px;width:45px;height:13px;background:#b38b50;border-radius:4px}
+.bottle-label{text-align:center;border-top:1px solid #b28a4e;border-bottom:1px solid #b28a4e;padding:12px 5px;color:#70532e;font-family:Georgia,serif;letter-spacing:2px;font-size:12px}
+.section{padding:76px 8%;text-align:center}.section h2{font:normal 38px Georgia,serif;margin:12px 0}.sub{color:var(--muted);font-size:14px;line-height:1.7}
+.categories{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:28px 0 36px}
+.chip{border:1px solid var(--line);background:white;padding:11px 19px;border-radius:30px;cursor:pointer;color:#5b554d}.chip.active,.chip:hover{background:var(--ink);color:white}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:left;max-width:1050px;margin:auto}
+.product{border:1px solid var(--line);background:white;padding:13px;transition:.2s}.product:hover{transform:translateY(-4px);box-shadow:0 12px 28px #40301a10}
+.product-art{height:225px;background:linear-gradient(145deg,#f7f2e9,#e9ddc8);display:flex;align-items:center;justify-content:center;position:relative}
+.mini-bottle{height:130px;width:83px;border-radius:13px 13px 18px 18px;background:linear-gradient(90deg,#b88d50,#fff0c8,#b68b45);box-shadow:12px 14px 20px #68512d30;position:relative;display:flex;align-items:center;justify-content:center}
+.mini-bottle:before{content:"";position:absolute;top:-22px;width:32px;height:23px;background:linear-gradient(90deg,#9b7137,#e3c58f,#9b7137);border-radius:3px}
+.mini-bottle span{font:10px Georgia,serif;letter-spacing:1px;color:#634b2b;text-align:center}
+.product h3{font:normal 20px Georgia,serif;margin:16px 3px 6px}.product small{color:var(--muted);margin-left:3px}
+.price-row{display:flex;justify-content:space-between;align-items:center;margin:15px 3px 4px}.price{font-weight:bold}.add{background:white;border:1px solid var(--gold);padding:9px 13px;cursor:pointer;color:#795b2e}
+.promise{background:var(--cream);display:grid;grid-template-columns:repeat(3,1fr);gap:25px;padding:38px 8%;text-align:center}
+.promise strong{font:20px Georgia,serif}.promise p{font-size:12px;color:var(--muted)}
+.about{max-width:760px;margin:auto}.about p{line-height:1.9;color:var(--muted)}
+footer{background:#29251f;color:#f6f0e5;padding:45px 8%;display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}
+footer .logo{color:white}footer p{color:#c9c0b2;font-size:13px}footer a{color:#e3c58f;text-decoration:none}
+.drawer{position:fixed;inset:0;background:#0006;z-index:10;display:none;justify-content:flex-end}.drawer.open{display:flex}.panel{background:white;width:min(420px,100%);height:100%;padding:25px;overflow:auto}.panel-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px}.close{border:0;background:none;font-size:25px;cursor:pointer}.cart-item{display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}.cart-item button{border:0;background:none;color:#9b6b36;cursor:pointer}.total{display:flex;justify-content:space-between;font-weight:bold;font-size:18px;margin:22px 0}.checkout{width:100%;padding:15px;background:var(--gold);border:0;color:white;cursor:pointer;text-transform:uppercase;letter-spacing:1px}
+.note{font-size:11px;color:#8a8175;line-height:1.6}
+@media(max-width:700px){header{padding:0 5%;height:66px}.logo{font-size:24px}nav{display:none}.hero{grid-template-columns:1fr;padding:55px 7% 20px;text-align:center}.hero p{margin:auto}.hero-art{height:280px}.glow{width:245px;height:245px}.section{padding:58px 6%}.products{grid-template-columns:repeat(2,1fr);gap:12px}.product-art{height:170px}.promise{grid-template-columns:1fr;gap:12px}.product h3{font-size:17px}footer{display:block}}
+@media(max-width:390px){.products{grid-template-columns:1fr}.product-art{height:210px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#" style="text-decoration:none;color:inherit">get<span>whiff</span></a>
+  <nav><a href="#shop">Shop</a><a href="#about">Our Story</a><a href="#contact">Contact</a></nav>
+  <button class="cart-btn" onclick="toggleCart()">Bag (<span id="count">0</span>)</button>
+</header>
+<main>
+<section class="hero">
+ <div><div class="eyebrow">The art of fragrance</div><h1>Find the scent<br>that feels like you.</h1><p>Thoughtfully chosen fragrances for everyday moments and unforgettable evenings. Discover your next signature scent.</p><a class="primary" href="#shop">Explore collection</a></div>
+ <div class="hero-art"><div class="glow"></div><div class="bottle"><div class="bottle-label">getwhiff<br><small>EAU DE PARFUM</small></div></div></div>
+</section>
+<section class="section" id="shop">
+ <div class="eyebrow">Curated for you</div><h2>Shop the collection</h2><p class="sub">A fragrance for every mood, moment and memory.</p>
+ <div class="categories"><button class="chip active" onclick="filterProducts('All',this)">All scents</button><button class="chip" onclick="filterProducts('Men',this)">For him</button><button class="chip" onclick="filterProducts('Women',this)">For her</button><button class="chip" onclick="filterProducts('Unisex',this)">Unisex</button></div>
+ <div class="products" id="products"></div>
+ <p class="note" style="margin-top:22px">Demo catalogue: product names and prices are sample placeholders. Replace them with your actual products and verified prices before publishing.</p>
+</section>
+<section class="promise">
+ <div><strong>Made for every day</strong><p>Scents for your everyday signature.</p></div>
+ <div><strong>Thoughtful gifting</strong><p>A little luxury for someone special.</p></div>
+ <div><strong>Easy ordering</strong><p>Simple shopping with a clear order summary.</p></div>
+</section>
+<section class="section about" id="about"><div class="eyebrow">A little about us</div><h2>More than a fragrance.</h2><p>At getwhiff, we believe a scent can make a moment memorable. Explore our curated fragrance edit and find a scent that reflects your own style. We’re building a simple, welcoming place for fragrance discovery.</p></section>
+</main>
+<footer id="contact"><div><div class="logo">get<span>whiff</span></div><p>Discover your signature scent.</p></div><div><strong>Contact</strong><p>Add your business email and WhatsApp number here before launch.</p><a href="#shop">Back to shopping ↑</a></div><div><strong>Information</strong><p>Shipping • Returns • Privacy</p><p>© 2026 getwhiff</p></div></footer>
+<div class="drawer" id="drawer" onclick="if(event.target===this)toggleCart()"><div class="panel"><div class="panel-head"><h2 style="font:26px Georgia,serif">Your bag</h2><button class="close" onclick="toggleCart()">×</button></div><div id="cartItems"></div><div class="total"><span>Total</span><span id="total">₹0</span></div><button class="checkout" onclick="checkout()">Order on WhatsApp</button><p class="note">WhatsApp checkout needs your business number to be added in the website settings. No payment is collected on this demo site.</p></div></div>
+<script>
+const products=[
+ {id:1,name:"Amber Essence",type:"Men",desc:"Warm • Woody • Bold",price:799},
+ {id:2,name:"Rose Éclat",type:"Women",desc:"Floral • Soft • Elegant",price:899},
+ {id:3,name:"Golden Oud",type:"Unisex",desc:"Rich • Deep • Lasting",price:1199},
+ {id:4,name:"Citrus Bloom",type:"Women",desc:"Fresh • Bright • Floral",price:699},
+ {id:5,name:"Midnight Noir",type:"Men",desc:"Spicy • Smooth • Refined",price:999},
+ {id:6,name:"Pure Musk",type:"Unisex",desc:"Clean • Gentle • Modern",price:749}
+];
+let cart=[];
+function renderProducts(list=products){document.getElementById('products').innerHTML=list.map(p=>`<article class="product"><div class="product-art"><div class="mini-bottle"><span>getwhiff<br>${p.name.split(' ')[0].toUpperCase()}</span></div></div><h3>${p.name}</h3><small>${p.desc} · ${p.type}</small><div class="price-row"><span class="price">₹${p.price.toLocaleString('en-IN')}</span><button class="add" onclick="addToCart(${p.id})">Add to bag +</button></div></article>`).join('')}
+function filterProducts(type,btn){document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));btn.classList.add('active');renderProducts(type==='All'?products:products.filter(p=>p.type===type))}
+function addToCart(id){const p=products.find(x=>x.id===id);const item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({...p,qty:1});updateCart();document.getElementById('drawer').classList.add('open')}
+function updateCart(){document.getElementById('count').textContent=cart.reduce((s,p)=>s+p.qty,0);document.getElementById('cartItems').innerHTML=cart.length?cart.map(p=>`<div class="cart-item"><div><strong>${p.name}</strong><p class="note">₹${p.price} × ${p.qty}</p></div><div><strong>₹${p.price*p.qty}</strong><br><button onclick="removeItem(${p.id})">Remove</button></div></div>`).join(''):'<p class="sub">Your bag is empty. Explore the collection to add a scent.</p>';document.getElementById('total').textContent='₹'+cart.reduce((s,p)=>s+p.price*p.qty,0).toLocaleString('en-IN')}
+function removeItem(id){cart=cart.filter(p=>p.id!==id);updateCart()}
+function toggleCart(){document.getElementById('drawer').classList.toggle('open')}
+function checkout(){if(!cart.length){alert('Your bag is empty.');return}alert('To activate WhatsApp orders, add your business WhatsApp number in the checkout() function. Please also replace sample products and prices before taking orders.')}
+renderProducts();updateCart();
+</script>
+</body>
+</html>
